@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jumpjumpGo</title>
+    <link rel="stylesheet" href="reg.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+  <body>
+    <dialog id="LiderDask">
+      <div class="Board">
+        <div class="BoardDesk">
+          <div class="Foto"></div>
+          <h1 class="HBoard">Leaderboard</h1>
+          <button id="Exit"></button>
+        </div>
+        <div class="Mesta">
+          <h1 class="one">1</h1>
+          <h1 class="lid" id="Lider1"></h1>
+          <h1 class="two">2</h1>
+          <h1 class="lid" id="Leader2"></h1>
+          <h1 class="three">3</h1>
+          <h1 class="lid" id="Leader3"></h1>
+        </div>
+        <button id="refreshLeaderboard">Обновить</button>
+      </div>
+    </dialog>
+
+    <dialog id="Reg">
+      <form id="f1" class="REGCARD">
+        <div class="title">
+          <p class="Hreg">регистрация</p>
+          <button type="button" id="s1"  class="swich0"></button>
+        </div>
+        <input class="inp" id="emailR"    type="email"    placeholder="почта" required>
+        <input class="inp" id="nameR"     type="text"     placeholder="имя" required>
+        <input class="inp" id="passwordR" type="password" placeholder="пароль" required>
+        <button id="reg">Продолжить</button>
+      </form>
+      <form id="f2" class="AuthCARD">
+        <div class="title">
+          <p class="Hreg">авторизация</p>
+          <button type="button" id="s2" class="swich1"></button>
+        </div>
+        <input class="inp" id="emailA"     type="text"     placeholder="почта" required>
+        <input class="inp" id="passwordA" type="password" placeholder="пароль" required>
+        <button id="auth">Продолжить</button>
+      </form>
+      
+    </dialog>
+
+    <dialog id="Start">
+      <div class="Bar">
+        <button id="LiderBoard"></button>
+      </div>
+      <div class="table">
+        <div class="table_header">
+          <div class="Best_Count">
+            <p class="h1_best">лучший результат:</p>
+            <p id="Score">0</p>
+          </div>
+        </div>
+        <div class="HScore">
+          <h1 class="YourScore">Ваш результат</h1>
+        </div>
+        <div class="TxtScore"><h1 id="TableScore">0</h1></div>
+        <div class="Btn">
+          <button id="StartGame">Начать</button>
+        </div>
+        <button id="logout">log out</button>
+      </div>
+    </dialog>
+    <main>
+      <nav>
+        <h1 id="ScorePlay">0</h1>
+      </nav>
+      <div id="Palce" class="GamePlase">
+        <div id="Abs" class="Abs">
+          <div id="Player" class="User"></div>
+        </div>
+      </div>
+      <div class="Box"></div>
+    </main>
+    
+<script>
+const SUPABASE_URL = 'https://dkocvgrzsnuygfbmtsxf.supabase.co'; 
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRrb2N2Z3J6c251eWdmYm10c3hmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzMTI1NTgsImV4cCI6MjA4MDg4ODU1OH0.CuTIiX7OE2bA5TMU0Z4GHViebRlQrjP8lODL50Kgke8'; 
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    persistSession: true,  
+    storage: localStorage,  
+    autoRefreshToken: true,
+    detectSessionInUrl: false
+  }
+});
+
+
+async function loadLeaderboard() {
+    try {
+        console.log('🔄 Загружаю таблицу лидеров...');
+        
+        const { data: allUsers, error } = await supabase
+            .from('user')
+            .select('name, best');
+            
+        if (error) {
+            console.error('❌ Ошибка загрузки из БД:', error);
+            return;
+        }
+        
+        console.log('📊 Пользователи из БД:', allUsers);
+        
+        const sortedUsers = allUsers
+            .map(user => ({
+                name: user.name || 'Без имени',
+                best: user.best === null ? 0 : (Number(user.best) || 0)
+            }))
+            .sort((a, b) => b.best - a.best) 
+            .slice(0, 3); 
+        
+        console.log('🏆 Топ-3 после обработки:', sortedUsers);
+        
+        const lider1 = document.getElementById("Lider1");
+        const lider2 = document.getElementById("Lider2");
+        const lider3 = document.getElementById("Lider3");
+        
+        console.log('🔍 Найдены элементы:', {
+            Lider1: !!lider1,
+            Lider2: !!lider2,
+            Lider3: !!lider3
+        });
+        
+        if (lider1) {
+            if (sortedUsers[0]) {
+                lider1.innerHTML = `${sortedUsers[0].name}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${sortedUsers[0].best}`;
+                console.log(' Lider1:', sortedUsers[0].name, '-', sortedUsers[0].best);
+            } else {
+                lider1.innerHTML = '---&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0';
+            }
+        }
+        
+        if (lider2) {
+            if (sortedUsers[1]) {
+                lider2.innerHTML = `${sortedUsers[1].name}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${sortedUsers[1].best}`;
+                console.log(' Lider2:', sortedUsers[1].name, '-', sortedUsers[1].best);
+            } else {
+                lider2.innerHTML = '---&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0';
+            }
+        }
+        
+        if (lider3) {
+            if (sortedUsers[2]) {
+                lider3.innerHTML = `${sortedUsers[2].name}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${sortedUsers[2].best}`;
+                console.log(' Lider3:', sortedUsers[2].name, '-', sortedUsers[2].best);
+            } else {
+                lider3.innerHTML = '---&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0';
+            }
+        }
+        
+        console.log(' Таблица лидеров обновлена!');
+        
+    } catch (error) {
+        console.error(' Критическая ошибка:', error);
+    }
+}
+
+async function fixNullBestValues() {
+    try {
+        console.log('🔧 Исправляю NULL значения в best...');
+        
+        const { data: nullUsers, error } = await supabase
+            .from('user')
+            .select('id, name, best')
+            .is('best', null);
+            
+        if (error) {
+            console.error('Ошибка поиска NULL:', error);
+            return;
+        }
+        
+        console.log('Найдено с NULL:', nullUsers.length, 'пользователей');
+        
+        for (const user of nullUsers) {
+            const { error: updateError } = await supabase
+                .from('user')
+                .update({ best: 0 })
+                .eq('id', user.id);
+                
+            if (!updateError) {
+                console.log(`✅ ${user.name}: NULL → 0`);
+            }
+        }
+        
+        console.log('🔄 Перезагружаю таблицу лидеров...');
+        loadLeaderboard();
+        
+    } catch (error) {
+        console.error('Ошибка исправления:', error);
+    }
+}
+
+async function updateBestScore(userId, newScore) {
+    try {
+        const { error } = await supabase
+            .from('user')
+            .update({ best: newScore })
+            .eq('id', userId);
+            
+        if (error) {
+            console.error(' Ошибка обновления счета:', error);
+            return false;
+        }
+        
+        console.log(' Счет обновлен:', newScore);
+        loadLeaderboard(); 
+        return true;
+        
+    } catch (error) {
+        console.error(' Ошибка:', error);
+        return false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    console.log(' Страница загружена, загружаю таблицу лидеров...');
+    loadLeaderboard();
+    
+    setInterval(() => {
+        console.log(' Автообновление таблицы лидеров...');
+        loadLeaderboard();
+    }, 30000);
+});
+
+
+document.getElementById('refreshLeaderboard')?.addEventListener('click', () => {
+    loadLeaderboard();
+});
+
+window.testLeaderboard = async function() {
+    console.log('=== ТЕСТ ТАБЛИЦЫ ЛИДЕРОВ ===');
+    
+    console.log('Элемент Lider1:', document.getElementById("Lider1"));
+    console.log('Элемент Lider2:', document.getElementById("Lider2"));
+    console.log('Элемент Lider3:', document.getElementById("Lider3"));
+    
+    await loadLeaderboard();
+    
+    const { data: asdUser } = await supabase
+        .from('user')
+        .select('name, best')
+        .ilike('name', 'asd')
+        .single();
+        
+    if (asdUser) {
+        console.log('👤 Пользователь asd:', asdUser);
+        console.log('best =', asdUser.best, 'тип:', typeof asdUser.best);
+    }
+};
+
+let EmailR = document.getElementById("emailR");
+let NameR = document.getElementById("nameR");
+let PasswordR = document.getElementById("passwordR");
+let EmailA = document.getElementById("emailA");
+let PasswordA = document.getElementById("passwordA");
+let User = document.getElementById("Player");
+let Place = document.getElementById("Palce");
+let Count;
+let Best = 0;
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById("Reg").style.display = "grid";
+    
+    checkUserSession();
+    
+    loadLeaderboard();
+});
+
+document.getElementById("s1").addEventListener('click', () => {
+    document.getElementById("f1").style.display = "none";
+    document.getElementById("f2").style.display = "grid";
+});
+
+document.getElementById("s2").addEventListener('click', () => {
+    document.getElementById("f2").style.display = "none";
+    document.getElementById("f1").style.display = "grid";
+});
+
+document.getElementById("reg").addEventListener("click", async function(event) {
+    event.preventDefault();
+    
+    try {
+        const email = EmailR.value.trim();
+        const name = NameR.value.trim();
+        const password = PasswordR.value;
+        
+        if (!password || password.length < 6) {
+            alert('Пароль должен быть не менее 6 символов');
+            PasswordR.focus();
+            return;
+        }
+        
+        if (!email) {
+            alert('Введите email');
+            EmailR.focus();
+            return;
+        }
+        
+        if (!name) {
+            alert('Введите имя');
+            NameR.focus();
+            return;
+        }
+        
+        console.log('Регистрация...');
+        const { data: authData, error: authError } = await supabase.auth.signUp({
+            email: email,
+            password: password,
+        });
+        
+        if (authError) {
+            if (authError.message.includes('already registered')) {
+                console.log('Пользователь уже существует, пробую войти...');
+                const { error: loginError } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+                
+                if (loginError) {
+                    alert('Пользователь уже существует. Используйте другой email или войдите.');
+                    return;
+                }
+                
+                handleSuccessfulAuth(email, name);
+                return;
+            }
+            
+            console.error('Ошибка Auth:', authError);
+            throw authError;
+        }
+        
+        console.log('Регистрация успешна!');
+        
+        if (authData.user) {
+            const { error: dbError } = await supabase
+                .from('user')
+                .insert({
+                    id: authData.user.id,
+                    name: name,
+                    email: email,
+                    best: 0,
+                    created_at: new Date().toISOString()
+                });
+            
+            if (dbError && !dbError.message.includes('duplicate')) {
+                console.warn('Не удалось сохранить в user:', dbError);
+            }
+        }
+        
+        const { data: userData } = await supabase
+            .from('user')
+            .select('best')
+            .eq('id', authData.user.id)
+            .single();
+            
+        Best = userData?.best || 0;
+        
+        handleSuccessfulAuth(email, name);
+        
+    } catch (error) {
+        console.error('Ошибка регистрации:', error);
+        alert('Ошибка: ' + error.message);
+    }
+});
+
+document.getElementById("auth").addEventListener("click", async function(event) {
+    event.preventDefault();
+    
+    try {
+        const email = EmailA.value.trim();
+        const password = PasswordA.value;
+        
+        if (!email || !password) {
+            alert('Заполните email и пароль');
+            return;
+        }
+        
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+        
+        if (error) {
+            console.error('Ошибка входа:', error);
+            
+            if (error.message.includes('Invalid login credentials')) {
+                alert('Неверный email или пароль');
+                PasswordA.value = '';
+                PasswordA.focus();
+            } else {
+                alert('Ошибка входа: ' + error.message);
+            }
+            return;
+        }
+        
+        const { data: userData } = await supabase
+            .from('user')
+            .select('best, name')
+            .eq('id', data.user.id)
+            .single();
+            
+        Best = userData?.best || 0;
+        const userName = userData?.name || email.split('@')[0];
+        
+        handleSuccessfulAuth(email, userName);
+        
+    } catch (error) {
+        console.error('Неожиданная ошибка:', error);
+        alert('Произошла ошибка при входе');
+    }
+});
+
+function handleSuccessfulAuth(email, name) {
+    console.log('Успешная авторизация для:', email);
+    
+    document.getElementById("Reg").style.display = "none";
+        
+    if (EmailR) EmailR.value = '';
+    if (NameR) NameR.value = '';
+    if (PasswordR) PasswordR.value = '';
+    if (EmailA) EmailA.value = '';
+    if (PasswordA) PasswordA.value = '';
+    
+    document.getElementById("Score").innerHTML = Best;
+    
+    loadLeaderboard();
+    
+}
+
+async function loadLeaderboard() {
+    try {
+        console.log('Загружаю таблицу лидеров...');
+        
+        const { data: leaders, error } = await supabase
+            .from('user')
+            .select('name, best')
+            .order('best', { ascending: false }) 
+            .limit(3); 
+            
+        if (error) {
+            console.error('Ошибка загрузки лидеров:', error);
+            return;
+        }
+        
+        console.log('Таблица лидеров:', leaders);
+        
+        const leaderElements = [
+            document.getElementById("Lider1"),
+            document.getElementById("Lider2"), 
+            document.getElementById("Lider3")
+        ];
+        
+        for (let i = 0; i < 3; i++) {
+            if (leaderElements[i] && leaders[i]) {
+                const leaderText = `${leaders[i].name}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${leaders[i].best}`;
+                leaderElements[i].innerHTML = leaderText;
+            } else if (leaderElements[i]) {
+                leaderElements[i].textContent = `--- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0`;
+            }
+        }
+        
+    } catch (error) {
+        console.error('Ошибка при загрузке таблицы лидеров:', error);
+    }
+}
+
+async function checkUserSession() {
+    try {
+        const { data: { session } } = await supabase.auth.getSession();
+        
+        if (session) {
+            console.log('Найдена активная сессия:', session.user.email);
+            
+            const { data: userData } = await supabase
+                .from('user')
+                .select('best, name')
+                .eq('id', session.user.id)
+                .single();
+                
+            if (userData) {
+                Best = userData.best || 0;
+                document.getElementById("Score").innerHTML = Best;
+                
+                if (User) {
+                    User.textContent = userData.name;
+                }
+                
+                document.getElementById("Reg").style.display = "none";
+                
+                loadLeaderboard();
+            }
+        }
+    } catch (error) {
+        console.error('Ошибка при проверке сессии:', error);
+    }
+}
+
+async function updateBestScore(newScore) {
+    try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) return;
+        
+        const { error } = await supabase
+            .from('user')
+            .update({ best: newScore })
+            .eq('id', session.user.id);
+            
+        if (error) {
+            console.error('Ошибка обновления счета:', error);
+            return;
+        }
+        
+        Best = newScore;
+        document.getElementById("Score").innerHTML = Best;
+        
+        loadLeaderboard();
+        
+        console.log('Счет обновлен и таблица лидеров перезагружена');
+        
+    } catch (error) {
+        console.error('Ошибка обновления:', error);
+    }
+}
+
+document.getElementById("Score").innerHTML = Best;
+
+document.getElementById("StartGame").addEventListener("click", function () {
+    Count = 0;
+    document.getElementById("ScorePlay").innerHTML = Count;
+
+    User.style.display = "block";
+    document.getElementById("Start").style.display = "none";
+
+    let Func = setInterval(function () {
+        console.log("Create");
+        let Obj = document.createElement("div");
+        Obj.setAttribute("id", "Obgect");
+        document.getElementById("Abs").append(Obj);
+
+        let Rem = setTimeout(function () {
+            Obj.remove();
+            console.log(Count);
+            Count++;
+            document.getElementById("ScorePlay").innerHTML = Count;
+        }, 2000);
+
+        let Moment = setInterval(function () {
+            if (
+                Obj.getBoundingClientRect().right < 90 &&
+                Obj.getBoundingClientRect().right > 20 &&
+                User.getBoundingClientRect().bottom > 329
+            ) {
+                Obj.style.display = "none";
+                clearInterval(Moment);
+                clearInterval(Func);
+                document.getElementById("Start").style.display = "grid";
+                User.style.display = "none";
+                document.getElementById("TableScore").innerHTML = Count;
+
+                if (Count > Best) {
+                    updateBestScore(Count);
+                }
+
+                console.log("User y= ", User.getBoundingClientRect().bottom, "___________","Obj x =  ",Obj.getBoundingClientRect().right);
+            }
+        }, 10);
+    }, 2000);
+});
+
+document.addEventListener("click", () => {
+  if (document.getElementById("Start").style.display == "none") {
+    User.className = "UserOn";
+    setTimeout(function () {
+      User.className = "User";
+    }, 500);
+  }
+});
+
+function logout() {
+    supabase.auth.signOut();
+    document.getElementById("Reg").style.display = "grid";
+    if (User) User.textContent = 'Гость';
+    Best = 0;
+    document.getElementById("Score").innerHTML = Best;
+}
+
+document.getElementById("logout").addEventListener("click", function () {
+  logout();
+})
+
+    document.getElementById("Exit").addEventListener("click", function () {
+      document.getElementById("LiderDask").style.display = "none";
+    });
+    
+    document.getElementById("LiderBoard").addEventListener("click", function () {
+      document.getElementById("LiderDask").style.display = "flex";
+    });
+</script>    
+    
+</body>
+</html>

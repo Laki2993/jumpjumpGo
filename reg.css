@@ -1,0 +1,462 @@
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+main {
+    height: 740px;
+    width: 370px;
+    display: grid;
+    grid-template-rows: 50px 300px;
+    background-color: black;
+}
+
+nav {
+    width: auto;
+    height: 50px;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 10px;
+    gap: 150px;
+}
+
+#ScorePlay {
+    color: white;
+}
+
+.Btn_Setting {
+    width: 20px;
+    height: 23px;
+    border-radius: 30px;
+    border: none;
+    background-image: url(https://sun9-1.userapi.com/impg/hW9NDmJFQG2Smlwlj6mfWotWc7_U4UtCISdh8A/ggfJLO99ORI.jpg?size=635x707&quality=95&sign=decbd780c6e7324c585a3351ec2ffc36&type=album);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.inp{
+    width: 200px;
+    height: 20px;
+    outline: none;
+    border-radius:2px;
+    border: none;
+    padding-left: 10px;
+    font-size: 12px;
+}
+
+.GamePlase {
+    display: flex;
+    justify-content: start;
+    gap: 0px;
+    width: 370;
+    height: 300px;
+    background: black;
+    align-items: end;
+}
+
+.Abs {
+    align-items: end;
+    display: flex;
+    justify-content: start;
+    padding-left: 30px;
+    width: 360px;
+    height: 200px;
+}
+
+.Box {
+    width: 390px;
+    height: 390px;
+    background-color: #ababab;
+}
+
+.User {
+    display: none;
+    position: relative;
+    bottom: 0px;
+    right: 0px;
+    width: 30px;
+    height: 30px;
+    background-color: rgb(255, 255, 255);
+    background-size: cover;
+}
+
+.UserOn {
+    position: relative;
+    bottom: 0px;
+    right: 0px;
+    width: 30px;
+    height: 30px;
+    background-color: rgb(255, 255, 255);
+    animation-name: Jump;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-in-out;
+}
+
+@keyframes Jump {
+    0% {
+        bottom: 0px;
+    }
+    50% {
+        bottom: 200px;
+    }
+    100% {
+        bottom: 0px;
+    }
+}
+
+#Start {
+    z-index: 1;
+    width: 390px;
+    align-items: center;
+    height: 740px;
+    border: none;
+    display: grid;
+    grid-template-columns: 390px;
+    grid-template-rows: 50px 500px;
+    justify-items: center;
+    background: rgba(86, 86, 86, 0.372);
+}
+
+.Bar {
+    width: 380px;
+    height: 50px;
+    background-color: rgba(102, 51, 153, 0);
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding-left: 10px;
+}
+
+#LiderDask {
+    z-index: 10;
+    width: 390px;
+    height: 746px;
+    background-color: rgba(54, 54, 54, 0.918);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    border: none;
+}
+
+.Board {
+    width: 340px;
+    height: 200px;
+    border-radius: 5px;
+    background-color: white;
+    display: grid;
+}
+
+.h1_best{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.BoardDesk {
+    padding-left: 10px;
+    padding-top: 10px;
+    width: 330px;
+    height: 40px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+}
+
+.Mesta {
+    padding-left: 20px;
+    width: 320px;
+    height: 100px;
+    background-color: rgba(102, 51, 153, 0);
+    display: grid;
+    grid-template-columns: 10px 50px;
+    gap: 20px;
+    border-top: solid 1px rgb(189, 189, 189);
+}
+
+.one {
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    font-size: 15px;
+    color: rgb(255, 230, 0);
+    text-shadow: rgb(255, 255, 0) 0px 0 10px;
+}
+
+.two {
+    font-size: 15px;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    color: rgb(207, 207, 207);
+    text-shadow: rgba(156, 156, 156, 0.548) 0px 0 10px;
+}
+
+.three{
+        font-size: 15px;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    color: rgb(255, 118, 6);
+    text-shadow: rgba(255, 151, 66, 0.548) 0px 0 10px;
+}
+
+#Lider1,
+#Leader2 {
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+#Exit {
+    width: 40px;
+    height: 40px;
+    background-image: url(https://cdn.icon-icons.com/icons2/624/PNG/512/Delete-80_icon-icons.com_57340.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: none;
+    background-color: rgba(255, 255, 255, 0);
+}
+
+.HBoard {
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    font-size: 40px;
+}
+
+.Foto {
+    width: 40px;
+    height: 40px;
+    background-image: url(https://cdn.icon-icons.com/icons2/587/PNG/512/cup_icon-icons.com_55322.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+#LiderBoard {
+    width: 40px;
+    height: 40px;
+    background-image: url(https://cdn-icons-png.freepik.com/512/1329/1329506.png?ga=GA1.1.1321329729.1714500957);
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: none;
+    background-color: rgba(255, 255, 255, 0);
+}
+
+.table {
+    width: 240px;
+    height: 230px;
+    background-color: white;
+    border-radius: 5px;
+    display: grid;
+    justify-items: center;
+    grid-template-columns: 240px;
+    grid-template-rows: 35px 40px 80px;
+}
+
+.lid{
+    font-size: 12px;
+}
+
+.table_header {
+    width: 240px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+.YourScore {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 25px;
+}
+
+.Best_Count {
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+}
+
+.HScore {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.TxtScore {
+    display: flex;
+    justify-content: center;
+}
+
+#Save {
+    opacity: 0;
+    width: 35px;
+    height: 20px;
+}
+
+.Btn {
+    display: flex;
+    justify-content: center;
+}
+
+#StartGame {
+    width: 170px;
+    height: 40px;
+    border: none;
+    background-color: rgb(112, 112, 112);
+    color: white;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+#logout{
+    width: 170px;
+    height: 20px;
+    border: none;
+    background-color: rgb(53, 53, 53);
+    color: white;
+    border-radius: 2px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+#StartGame:active {
+    background-color: rgb(71, 71, 71);
+}
+
+#refreshLeaderboard{
+    border: none;
+    background-color: rgb(35, 92, 247);
+    color: white;
+    font-size: 15px;
+}
+
+#refreshLeaderboard:active{
+    background-color: rgb(22, 70, 202);
+}
+
+#TableScore {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 60px;
+}
+
+#Obgect {
+    position: relative;
+    bottom: 0px;
+    right: -300px;
+    width: 30px;
+    height: 50px;
+    background-color: rgb(255, 0, 0);
+    animation-name: run;
+    animation-duration: 2s;
+    animation-timing-function: ease-in;
+}
+
+@keyframes run {
+    0% {
+        right: -300px;
+    }
+    100% {
+        right: 100px;
+    }
+}
+
+#Reg {
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 740px;
+    width: 380px;
+    background-color: black;
+}
+
+.REGCARD {
+    padding: 20px;
+    width: 200px;
+    height: 170px;
+    background-color: #37733e;
+    border-radius: 15px;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    grid-template-rows: 35px 30px 30px 30px 60px;
+}
+
+.AuthCARD{
+    padding: 20px;
+    width: 200px;
+    height: 120px;
+    background-color: #37733e;
+    border-radius: 5px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    grid-template-rows: 35px 30px 30px 40px ;
+}
+
+.title{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.swich0,.swich1{
+    width: 15px;
+    height: 15px;
+    border: none;
+    border-radius: 30px;
+    background-image: url(https://images.icon-icons.com/3054/PNG/512/refresh_loading_refresh_icon_190491.png);
+    background-size: cover;
+}
+
+.Hreg {
+    color: white;
+    font-size: 20px;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+.Preg {
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    color: white;
+    font-size: 12px;
+}
+
+#InReg {
+    width: 240px;
+    height: 40px;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+    padding-left: 10px;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    font-size: 20px;
+}
+
+.InReg {
+    width: 240px;
+    height: 40px;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+    padding-left: 10px;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    font-size: 20px;
+    color: red;
+}
+
+#reg {
+    width: 150px;
+    height: 35px;
+    color: white;
+    background-color: #2c9448;
+    border-radius: 3px;
+    border: none;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    font-size: 20px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 2px 5px;
+}
+
+#reg:active{
+    transform: scale(0.9);
+    transition: 0.3s;
+    background-color: #175227;
+}
+    
